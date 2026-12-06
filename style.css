@@ -1,0 +1,197 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #eeeaf5;
+}
+
+.app-container {
+    max-width: 480px;
+    min-height: 100vh;
+    margin: auto;
+    background: white;
+    padding-bottom: 75px;
+}
+
+header {
+    background: #5f259f;
+    color: white;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    background: white;
+    color: #5f259f;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+header h2 {
+    font-size: 20px;
+}
+
+header p {
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.profile {
+    margin-left: auto;
+    padding: 10px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.balance {
+    margin: 20px;
+    padding: 25px;
+    background: linear-gradient(135deg, #5f259f, #8b43d1);
+    border-radius: 15px;
+    color: white;
+}
+
+.balance h1 {
+    margin: 12px 0;
+    font-size: 30px;
+}
+
+.balance button {
+    background: white;
+    color: #5f259f;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.login-box {
+    margin: 20px;
+    padding: 15px;
+    background: #f5f0fa;
+    border-radius: 12px;
+}
+
+.login-box h3 {
+    margin-bottom: 12px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.login-box button {
+    width: 100%;
+    background: #5f259f;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+main {
+    padding: 10px 20px;
+}
+
+main h3 {
+    margin: 20px 0 15px;
+    color: #333;
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    text-align: center;
+}
+
+.services div {
+    cursor: pointer;
+}
+
+.service-icon {
+    background: #f0e8fa;
+    color: #5f259f;
+    height: 55px;
+    width: 55px;
+    margin: auto;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.services p {
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+#transactions {
+    background: #f8f6fa;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.transaction {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #ddd;
+    font-size: 14px;
+}
+
+.empty {
+    color: #888;
+    font-size: 14px;
+}
+
+footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    max-width: 480px;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 12px;
+    box-shadow: 0 -2px 8px #ddd;
+    text-align: center;
+}
+
+footer div {
+    cursor: pointer;
+    color: #5f259f;
+    font-size: 20px;
+}
+
+footer p {
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+@media (max-width: 350px) {
+    .services {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

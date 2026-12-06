@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhonePe App</title>
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Header -->
+        <header>
+            <div class="logo">पे</div>
+
+            <div>
+                <h2>PhonePe</h2>
+                <p>Welcome to PhonePe</p>
+            </div>
+
+            <button class="profile" onclick="showProfile()">👤</button>
+        </header>
+
+        <!-- Wallet Balance -->
+        <section class="balance">
+            <p>Wallet Balance</p>
+            <h1>₹ <span id="balance">5,000</span></h1>
+            <button onclick="addMoney()">+ Add Money</button>
+        </section>
+
+        <!-- Login Section -->
+        <section class="login-box" id="loginBox">
+            <h3>Welcome!</h3>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter your name"
+            >
+
+            <button onclick="login()">Login</button>
+        </section>
+
+        <!-- Main Content -->
+        <main id="mainContent">
+
+            <!-- Money Transfer -->
+            <h3>Money Transfers</h3>
+
+            <div class="services">
+
+                <div onclick="sendMoney()">
+                    <div class="service-icon">👤</div>
+                    <p>To Mobile</p>
+                </div>
+
+                <div onclick="showMessage('Bank transfer demo')">
+                    <div class="service-icon">🏦</div>
+                    <p>To Bank</p>
+                </div>
+
+                <div onclick="scanPay()">
+                    <div class="service-icon">▦</div>
+                    <p>Scan QR</p>
+                </div>
+
+                <div onclick="showMessage('Self transfer demo')">
+                    <div class="service-icon">💳</div>
+                    <p>Self Account</p>
+                </div>
+
+            </div>
+
+            <!-- Recharge and Payments -->
+            <h3>Recharge & Payments</h3>
+
+            <div class="services">
+
+                <div onclick="payment('Mobile Recharge')">
+                    <div class="service-icon">📱</div>
+                    <p>Mobile Recharge</p>
+                </div>
+
+                <div onclick="payment('Electricity Bill')">
+                    <div class="service-icon">💡</div>
+                    <p>Electricity</p>
+                </div>
+
+                <div onclick="payment('DTH Recharge')">
+                    <div class="service-icon">📺</div>
+                    <p>DTH</p>
+                </div>
+
+                <div onclick="payment('Water Bill')">
+                    <div class="service-icon">💧</div>
+                    <p>Water Bill</p>
+                </div>
+
+            </div>
+
+            <!-- Transactions -->
+            <h3>Recent Transactions</h3>
+
+            <div id="transactions">
+                <p class="empty">No transactions yet</p>
+            </div>
+
+        </main>
+
+        <!-- Bottom Navigation -->
+        <footer>
+
+            <div onclick="goHome()">
+                🏠
+                <p>Home</p>
+            </div>
+
+            <div onclick="showMessage('History section')">
+                📋
+                <p>History</p>
+            </div>
+
+            <div onclick="showProfile()">
+                👤
+                <p>Profile</p>
+            </div>
+
+        </footer>
+
+    </div>
+
+    <!-- JavaScript File -->
+    <script src="script.js"></script>
+
+</body>
+</html>
