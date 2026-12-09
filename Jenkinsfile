@@ -6,8 +6,7 @@ pipeline {
 
         stage('Git Checkout') {
             steps {
-                echo 'Downloading PhonePe source code from GitHub'
-
+                echo 'Downloading PhonePe source code'
                 git branch: 'main',
                     url: 'https://github.com/poonamumare05-lang/phonepe-app.git'
             }
@@ -15,8 +14,7 @@ pipeline {
 
         stage('Build') {
             steps {
-                echo 'Building PhonePe Application'
-
+                echo 'Checking PhonePe application files'
                 sh '''
                     ls -la
                     test -f index.html
@@ -26,44 +24,29 @@ pipeline {
             }
         }
 
-        stage('Install Apache') {
-            steps {
-                echo 'Checking Apache Web Server'
-
-                sh '''
-                    sudo apt-get update
-                    sudo apt-get install apache2 -y
-                    sudo systemctl enable apache2
-                    sudo systemctl start apache2
-                '''
-            }
-        }
-
         stage('Deploy') {
             steps {
-                echo 'Deploying PhonePe Application'
-
                 sh '''
-                    sudo cp index.html style.css script.js /var/www/html/
-                    sudo chown -R www-data:www-data /var/www/html/
+                    cp -r ./* /var/lib/jenkins/phonepe-app/
+                    echo "Application deployed"
                 '''
             }
         }
 
-        stage('Verify Deployment') {
+        stage('Start Python Server') {
             steps {
                 sh '''
-                    curl -f http://localhost/index.html
+                    sudo /usr/bin/systemctl restart phonepe-app
+                    sleep 3
+                    curl -f http://localhost:8081/index.html
                 '''
-
-                echo 'PhonePe Application Deployed Successfully!'
             }
         }
     }
 
     post {
         success {
-            echo 'PhonePe deployment SUCCESS!'
+            echo 'PhonePe deployment SUCCESSFUL!'
         }
 
         failure {
